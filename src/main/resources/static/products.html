@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - E-Shop Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>🛍️ E-Shop Store</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="orders.html" class="nav-link">Orders</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Products Page -->
+    <div class="container page-container">
+        <div class="products-page">
+            <!-- Sidebar Filter -->
+            <aside class="sidebar">
+                <h3>Filters</h3>
+                
+                <div class="filter-group">
+                    <label><strong>Search Products</strong></label>
+                    <input type="text" id="search-input" placeholder="Search..." class="form-control">
+                    <button onclick="searchProducts()" class="btn btn-small">Search</button>
+                </div>
+
+                <div class="filter-group">
+                    <label><strong>Category</strong></label>
+                    <select id="category-filter" class="form-control" onchange="filterByCategory()">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><strong>Price Range</strong></label>
+                    <input type="range" id="price-range" min="0" max="1000" step="10" onchange="filterByPrice()">
+                    <p>Max Price: $<span id="price-value">1000</span></p>
+                </div>
+
+                <button onclick="loadProducts()" class="btn btn-primary" style="width:100%; margin-top: 20px;">Clear Filters</button>
+            </aside>
+
+            <!-- Main Products Area -->
+            <main class="products-main">
+                <div class="products-header">
+                    <h2>All Products</h2>
+                    <p>Showing <span id="product-count">0</span> products</p>
+                </div>
+
+                <!-- Add New Product Button -->
+                <button onclick="showAddProductForm()" class="btn btn-primary" style="margin-bottom: 20px;">+ Add New Product</button>
+
+                <!-- Products Grid -->
+                <div id="products-grid" class="products-grid">
+                    <!-- Products will be loaded here by JavaScript -->
+                </div>
+
+                <!-- No Products Message -->
+                <div id="no-products" class="no-data" style="display:none;">
+                    <p>No products found matching your criteria.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="product-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddProductForm()">&times;</span>
+            <h2>Add New Product</h2>
+            <form id="product-form" onsubmit="addProduct(event)">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="product-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="product-description" class="form-control"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price *</label>
+                    <input type="number" id="product-price" class="form-control" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock *</label>
+                    <input type="number" id="product-stock" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="product-category" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="product-image" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="details-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeDetails()">&times;</span>
+            <div id="product-details">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 E-Shop Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+</body>
+</html>

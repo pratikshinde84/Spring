@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - E-Shop Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>🛍️ E-Shop Store</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="orders.html" class="nav-link active">Orders</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Orders Page -->
+    <div class="container page-container">
+        <div class="orders-page">
+            <h2>My Orders</h2>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label><strong>Search by Email</strong></label>
+                    <input type="email" id="email-filter" placeholder="example@email.com" class="form-control">
+                    <button onclick="searchOrdersByEmail()" class="btn btn-small">Search</button>
+                </div>
+
+                <div class="filter-group">
+                    <label><strong>Filter by Status</strong></label>
+                    <select id="status-filter" class="form-control" onchange="filterOrdersByStatus()">
+                        <option value="">All Statuses</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="CONFIRMED">Confirmed</option>
+                        <option value="SHIPPED">Shipped</option>
+                        <option value="DELIVERED">Delivered</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+
+                <button onclick="loadOrders()" class="btn btn-primary">Clear Filters</button>
+            </div>
+
+            <!-- Add New Order Button -->
+            <button onclick="showAddOrderForm()" class="btn btn-primary" style="margin: 20px 0;">+ Create New Order</button>
+
+            <!-- Orders Table -->
+            <div class="table-responsive">
+                <table id="orders-table" class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Name</th>
+                            <th>Email</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Items</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Orders will be loaded here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- No Orders Message -->
+            <div id="no-orders" class="no-data" style="display:none;">
+                <p>No orders found.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Order Modal -->
+    <div id="order-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddOrderForm()">&times;</span>
+            <h2>Create New Order</h2>
+            <form id="order-form" onsubmit="addOrder(event)">
+                <div class="form-group">
+                    <label>Customer Name *</label>
+                    <input type="text" id="order-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="order-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" id="order-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Products (Select and add)</label>
+                    <div id="products-select"></div>
+                    <button type="button" onclick="addOrderItem()" class="btn btn-small">Add Product to Order</button>
+                </div>
+                <div id="order-items-list" class="form-group"></div>
+                <button type="submit" class="btn btn-primary">Create Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="order-details-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderDetails()">&times;</span>
+            <div id="order-details">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 E-Shop Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/orders.js"></script>
+</body>
+</html>
